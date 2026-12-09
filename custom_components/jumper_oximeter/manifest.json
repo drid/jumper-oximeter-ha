@@ -1,0 +1,22 @@
+{
+  "domain": "jumper_oximeter",
+  "name": "Jumper Pulse Oximeter",
+  "bluetooth": [
+    {
+      "service_uuid": "cdeacb80-5235-4c07-8846-93a37ee6b86d"
+    },
+    {
+      "local_name": "My Oximeter*"
+    },
+    {
+      "local_name": "JPD-*"
+    }
+  ],
+  "codeowners": ["@drid"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://gitlab.com/drid/jumper-oximeter-ha",
+  "iot_class": "local_push",
+  "requirements": ["bleak-retry-connector>=3.5.0"],
+  "version": "1.0.0"
+}
