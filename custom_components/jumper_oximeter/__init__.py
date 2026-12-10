@@ -21,7 +21,7 @@ RECONNECT_INTERVAL = 5
 
 
 def _empty_data() -> dict[str, float | int]:
-    return {"spo2": 0, "bpm": 0, "pi": 0.0}
+    return {"spo2": None, "bpm": None, "pi": None}
 
 
 class JumperOximeterCoordinator:
@@ -134,9 +134,9 @@ class JumperOximeterCoordinator:
             spo2 = raw[2]
             raw_pi = raw[3]
 
-            self.data["bpm"] = bpm if 0 < bpm < 250 else 0
-            self.data["spo2"] = spo2 if 0 < spo2 <= 100 else 0
-            self.data["pi"] = round(raw_pi / 10.0, 1) if 0 < raw_pi < 0xFF else 0.0
+            self.data["bpm"] = bpm if 0 < bpm < 250 else None
+            self.data["spo2"] = spo2 if 0 < spo2 <= 100 else None
+            self.data["pi"] = round(raw_pi / 10.0, 1) if 0 < raw_pi < 0xFF else None
 
             self.hass.loop.call_soon_threadsafe(self._notify_listeners)
 
