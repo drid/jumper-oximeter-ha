@@ -12,6 +12,7 @@
       "local_name": "JPD-*"
     }
   ],
+  "categories": ["health_wellbeing"],
   "codeowners": ["@drid"],
   "config_flow": true,
   "dependencies": ["bluetooth_adapters"],
