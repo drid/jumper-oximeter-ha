@@ -27,9 +27,10 @@ def _empty_data() -> dict[str, float | int]:
 class JumperOximeterCoordinator:
     """Manages BLE connection and real-time notifications for the oximeter."""
 
-    def __init__(self, hass: HomeAssistant, address: str) -> None:
+    def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         self.hass = hass
-        self.address = address
+        self.entry = entry
+        self.address: str = entry.data[CONF_ADDRESS]
         self.data: dict[str, float | int] = _empty_data()
         self._listeners: list[Callable[[], None]] = []
         self._client: BleakClient | None = None
@@ -41,7 +42,11 @@ class JumperOximeterCoordinator:
     def start(self) -> None:
         """Start background reconnect watcher."""
         if self._watch_task is None or self._watch_task.done():
-            self._watch_task = self.hass.async_create_task(self._async_watch_loop())
+            self._watch_task = self.entry.async_create_background_task(
+                self.hass,
+                self._async_watch_loop(),
+                "jumper_oximeter_watch",
+            )
 
     def async_add_listener(self, update_callback: Callable[[], None]) -> Callable[[], None]:
         """Register a sensor entity callback."""
@@ -154,7 +159,7 @@ class JumperOximeterCoordinator:
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Jumper Pulse Oximeter from a config entry."""
     address: str = entry.data[CONF_ADDRESS]
-    coordinator = JumperOximeterCoordinator(hass, address)
+    coordinator = JumperOximeterCoordinator(hass, entry)
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
